@@ -1,0 +1,8 @@
+{
+  "name": "vehicle-filter",
+  "emits": {
+    "vehicle-filter:changed": { "query": "string", "fuelType": "all|petrol|hybrid|electric" }
+  },
+  "consumes": [],
+  "mountOptions": {}
+}

@@ -1,0 +1,8 @@
+{
+  "name": "vehicle-list",
+  "emits": {},
+  "consumes": ["vehicle-filter:changed"],
+  "mountOptions": {
+    "vehicles": "Array<{ id: string, model: string, fuelType: string, mpg: number | null }>"
+  }
+}

@@ -1,0 +1,9 @@
+[
+  { "id": "1", "model": "Yaris Hybrid", "fuelType": "hybrid", "mpg": 68.9 },
+  { "id": "2", "model": "Corolla", "fuelType": "petrol", "mpg": 45.6 },
+  { "id": "3", "model": "bZ4X", "fuelType": "electric", "mpg": null },
+  { "id": "4", "model": "Corolla Hybrid", "fuelType": "hybrid", "mpg": 60.1 },
+  { "id": "5", "model": "C-HR Hybrid", "fuelType": "hybrid", "mpg": 57.6 },
+  { "id": "6", "model": "Aygo X", "fuelType": "petrol", "mpg": 58.9 },
+  { "id": "7", "model": "RAV4 Plug-in", "fuelType": "hybrid", "mpg": 282.5 }
+]

@@ -1,0 +1,9 @@
+{
+  "name": "ai-native-web-starter",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node checks/run.mjs",
+    "test": "node --test \"features/**/*.test.js\""
+  }
+}
