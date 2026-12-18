@@ -1,8 +1,6 @@
 {
   "name": "vehicle-list",
-  "emits": {},
+  "emits": { "vehicle-list:selected": { "id": "string", "model": "string", "mpg": "number|null" } },
   "consumes": ["vehicle-filter:changed"],
-  "mountOptions": {
-    "vehicles": "Array<{ id: string, model: string, fuelType: string, mpg: number | null }>"
-  }
+  "mountOptions": { "vehicles": "Array<Vehicle>" }
 }

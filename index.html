@@ -3,15 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Vehicle Efficiency</title>
+  <title>AI-Native Web Playground</title>
   <link rel="stylesheet" href="./core/tokens.css">
 </head>
 <body>
-  <main>
-    <h1>Vehicle Efficiency</h1>
-    <p id="status" class="muted">Loading…</p>
-    <section id="filter" aria-label="Filter vehicles"></section>
-    <section id="list" aria-label="Vehicle results"></section>
+  <header class="topbar">
+    <strong>AI-Native Web</strong>
+    <nav id="toc" aria-label="Sections"></nav>
+    <div id="theme"></div>
+  </header>
+  <main id="showcases">
+    <section class="hero">
+      <h1>The browser is the framework.</h1>
+      <p class="muted">A playground built with plain HTML, CSS and JavaScript. Humans own the specs, contracts and checks. AI writes the rest.</p>
+      <div class="stats">
+        <div class="stat"><strong id="feature-count">–</strong>features</div>
+        <div class="stat"><strong>0</strong>runtime dependencies</div>
+        <div class="stat"><strong>0</strong>build steps</div>
+        <div class="stat"><strong>~60</strong>lines of core</div>
+      </div>
+    </section>
   </main>
   <script type="module" src="./app.js"></script>
 </body>

@@ -1,21 +1,8 @@
 # vehicle-list
-
-## Purpose
-Shows vehicles in a table, sorted by fuel efficiency, with a summary line.
-
-## Behaviour
-- Receives `vehicles` via mount options.
-- Listens to `vehicle-filter:changed` and re-renders.
-- Model search is case-insensitive and matches any part of the model name.
-- Sorted by MPG, highest first. Vehicles without MPG go last.
-- Summary: "N vehicles · average X MPG" (1 decimal place).
-- Empty result shows "No vehicles match your filter."
-
-## Edge cases (tested)
-- Empty vehicle list -> count 0, average null.
-- Missing or non-numeric mpg -> excluded from average, sorted last.
-- Does not mutate the input array.
-
-## Does NOT
-- Render filter controls.
-- Fetch data.
+Table of vehicles sorted by MPG (highest first), with a summary line.
+- Receives `vehicles` via mount options. Re-renders on `vehicle-filter:changed`.
+- Each row has a "Details" button that emits `vehicle-list:selected` with `{ id, model, mpg }`.
+- Summary: "1 vehicle" / "N vehicles", plus " · average X MPG" when available.
+- Empty result: "No vehicles match your filter."
+Filtering/sorting rules live in `domain/vehicles.js`.
+Does NOT: render filters, fetch data, show details.

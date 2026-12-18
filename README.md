@@ -1,14 +1,22 @@
-# AI-Native Web Starter
+# AI-Native Web Playground
 
-Zero dependencies. No build step. The browser is the framework;
-`npm run check` is the guardrail.
+A long showcase page built with plain HTML, CSS and JavaScript.
+Zero dependencies. No build step. `npm run check` is the guardrail.
 
 ## Run
-    python3 -m http.server 8000     # then open http://localhost:8000
-    npm run check                    # structure, contracts, boundaries, tests
+    python3 -m http.server 8000     # open http://localhost:8000
+    npm run check                    # all architecture checks + tests
 
-## Try the experiment
-1. Delete `features/vehicle-list/index.js` and `logic.js`.
-2. Ask an AI agent: "Read AGENTS.md and features/vehicle-list/SPEC.md,
-   contract.json and logic.test.js. Regenerate the missing files."
-3. Run `npm run check`. If it passes, the spec really is the asset.
+## Layout
+    core/       ~60 lines: h()/s() DOM builders, emit()/on(), design tokens
+    domain/     pure shared business logic (no DOM)
+    features/   9 self-contained features (SPEC, contract, logic, tests, index)
+    checks/     the rules, enforced as code
+    app.js      composition root
+
+## Experiments
+1. Regenerate: delete a feature's index.js + logic.js, ask an agent to rebuild
+   from AGENTS.md + SPEC.md + contract.json + logic.test.js, run the checks.
+2. Extend: ask an agent for a new feature (e.g. "csv-export" consuming
+   vehicle-filter:changed). It appears in the architecture section automatically.
+3. Break: add innerHTML or a cross-feature import, watch the checks fail.

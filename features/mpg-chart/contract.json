@@ -1,0 +1,1 @@
+{ "name": "mpg-chart", "emits": {}, "consumes": ["vehicle-filter:changed"], "mountOptions": { "vehicles": "Array<Vehicle>" } }

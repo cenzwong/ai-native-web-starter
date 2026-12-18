@@ -1,11 +1,12 @@
 /**
- * Create a DOM element safely. Children that are strings become text nodes,
- * so content is always escaped. This replaces innerHTML in the whole project.
- *
+ * Safe DOM builders. Strings always become text nodes, so content is escaped.
+ * These replace innerHTML in the whole project.
  *   h("button", { type: "button", onclick: fn }, "Save")
+ *   s("rect", { x: 0, y: 0, width: 10, height: 10 })
  */
-export function h(tag, props = {}, ...children) {
-  const el = document.createElement(tag);
+const SVG_NS = "http://www.w3.org/2000/svg";
+
+function apply(el, props, children) {
   for (const [key, value] of Object.entries(props)) {
     if (key.startsWith("on") && typeof value === "function") {
       el.addEventListener(key.slice(2).toLowerCase(), value);
@@ -21,3 +22,6 @@ export function h(tag, props = {}, ...children) {
   }
   return el;
 }
+
+export const h = (tag, props = {}, ...children) => apply(document.createElement(tag), props, children);
+export const s = (tag, props = {}, ...children) => apply(document.createElementNS(SVG_NS, tag), props, children);

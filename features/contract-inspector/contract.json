@@ -1,0 +1,1 @@
+{ "name": "contract-inspector", "emits": {}, "consumes": [], "mountOptions": { "contracts": "Array<Contract>" } }

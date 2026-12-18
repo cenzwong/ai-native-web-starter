@@ -6,7 +6,7 @@ import { spawnSync } from "node:child_process";
 const FEATURES_DIR = "features";
 const REQUIRED_FILES = ["SPEC.md", "contract.json", "logic.js", "logic.test.js", "index.js"];
 const FORBIDDEN = [/\.innerHTML\b/, /\.outerHTML\b/, /insertAdjacentHTML/, /document\.write/, /\beval\s*\(/, /new\s+Function\s*\(/];
-const ALLOWED_IMPORT = /^(\.\/|\.\.\/\.\.\/core\/|node:)/;
+const ALLOWED_IMPORT = /^(\.\/|\.\.\/\.\.\/(core|domain)\/|node:)/;
 
 const errors = [];
 const fail = (msg) => errors.push(msg);
@@ -66,16 +66,31 @@ for (const c of Object.values(contracts)) {
   }
 }
 
-// 7. No runtime dependencies
+// 7. Every feature is registered in the composition root
+const appSrc = readFileSync("app.js", "utf8");
+for (const name of features) {
+  if (!appSrc.includes(`./features/${name}/index.js`)) fail(`[registry] ${name}: not mounted in app.js`);
+}
+
+// 8. domain/ must stay pure (no DOM, no imports outside domain)
+for (const file of readdirSync("domain").filter((f) => f.endsWith(".js") && !f.endsWith(".test.js"))) {
+  const src = readFileSync(join("domain", file), "utf8");
+  if (/\b(document|window)\./.test(src)) fail(`[domain] ${file}: must not touch the DOM`);
+  for (const [, spec] of src.matchAll(/import\s[^"']*["']([^"']+)["']/g)) {
+    if (!spec.startsWith("./")) fail(`[domain] ${file}: import "${spec}" not allowed`);
+  }
+}
+
+// 9. No runtime dependencies
 const pkg = JSON.parse(readFileSync("package.json", "utf8"));
 if (Object.keys(pkg.dependencies ?? {}).length) fail(`[deps] runtime dependencies are not allowed`);
 
-// 8. Tests
-const tests = spawnSync(process.execPath, ["--test", "features/**/*.test.js"], { encoding: "utf8" });
+// 10. Tests
+const tests = spawnSync(process.execPath, ["--test", "features/**/*.test.js", "domain/**/*.test.js"], { encoding: "utf8" });
 if (tests.status !== 0) fail(`[tests] failing:\n${tests.stdout}${tests.stderr}`);
 
 if (errors.length) {
   console.error(`✗ ${errors.length} problem(s):\n` + errors.map((e) => "  " + e).join("\n"));
   process.exit(1);
 }
-console.log(`✓ ${features.length} features passed: structure, contracts, boundaries, forbidden APIs, deps, tests`);
+console.log(`✓ ${features.length} features passed: structure, contracts, boundaries, forbidden APIs, registry, domain purity, deps, tests`);

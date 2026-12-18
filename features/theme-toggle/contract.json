@@ -1,0 +1,1 @@
+{ "name": "theme-toggle", "emits": { "theme-toggle:changed": { "theme": "system|light|dark" } }, "consumes": [], "mountOptions": {} }

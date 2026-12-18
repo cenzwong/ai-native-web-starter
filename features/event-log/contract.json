@@ -1,0 +1,4 @@
+{ "name": "event-log", "emits": {},
+  "consumes": ["vehicle-filter:changed", "vehicle-list:selected", "vehicle-detail:opened",
+               "fuel-cost-calculator:calculated", "tabs:changed", "theme-toggle:changed"],
+  "mountOptions": {} }

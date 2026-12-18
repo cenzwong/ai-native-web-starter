@@ -1,0 +1,2 @@
+{ "name": "tabs", "emits": { "tabs:changed": { "id": "string" } }, "consumes": [],
+  "mountOptions": { "tabs": "Array<{ id: string, label: string, paragraphs: string[] }>" } }
